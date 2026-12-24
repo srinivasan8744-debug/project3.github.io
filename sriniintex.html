@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #845ec2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    padding: 40px 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.cake {
+    font-size: 75px;
+    margin: 20px 0;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    margin: 8px;
+    font-size: 16px;
+    max-width: 100%;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #fff;
+    color: #845ec2;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ffe0ec;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.box {
+    background: rgba(255,255,255,0.2);
+    padding: 20px 5px;
+    border-radius: 15px;
+}
+
+.box h2 {
+    font-size: 35px;
+}
+
+.box p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.message {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    h1 { font-size: 28px; }
+    .countdown { gap: 6px; }
+    .box h2 { font-size: 25px; }
+    .box p { font-size: 11px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎉 Birthday Countdown 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <p class="subtitle">
+        Let's celebrate your special day!
+    </p>
+
+    <input type="text" id="name"
+    placeholder="Enter Birthday Name">
+
+    <br>
+
+    <input type="date" id="date">
+
+    <br><br>
+
+    <button onclick="startCountdown()">
+        Start Countdown 🚀
+    </button>
+
+    <div class="countdown">
+
+        <div class="box">
+            <h2 id="days">00</h2>
+            <p>Days</p>
+        </div>
+
+        <div class="box">
+            <h2 id="hours">00</h2>
+            <p>Hours</p>
+        </div>
+
+        <div class="box">
+            <h2 id="minutes">00</h2>
+            <p>Minutes</p>
+        </div>
+
+        <div class="box">
+            <h2 id="seconds">00</h2>
+            <p>Seconds</p>
+        </div>
+
+    </div>
+
+    <div class="message" id="message">
+        🎈 Waiting for the big day! 🎈
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for your special day
+    </div>
+
+</div>
+
+<script>
+
+let timer;
+
+function startCountdown() {
+
+    const name = document.getElementById("name").value.trim();
+    const date = document.getElementById("date").value;
+
+    if (!name || !date) {
+        alert("Please enter name and birthday date!");
+        return;
+    }
+
+    const birthday = new Date(date + "T00:00:00");
+
+    if (birthday.getTime() <= Date.now()) {
+        alert("Please select a future date!");
+        return;
+    }
+
+    clearInterval(timer);
+
+    document.querySelector(".subtitle").innerText =
+        "Birthday countdown for " + name + " ❤️";
+
+    function updateCountdown() {
+
+        const now = new Date().getTime();
+        const difference = birthday.getTime() - now;
+
+        if (difference <= 0) {
+
+            clearInterval(timer);
+
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hours").innerText = "00";
+            document.getElementById("minutes").innerText = "00";
+            document.getElementById("seconds").innerText = "00";
+
+            document.getElementById("message").innerText =
+                "🎉 Happy Birthday " + name + "! 🎂";
+
+            return;
+        }
+
+        const days = Math.floor(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const hours = Math.floor(
+            (difference / (1000 * 60 * 60)) % 24
+        );
+
+        const minutes = Math.floor(
+            (difference / (1000 * 60)) % 60
+        );
+
+        const seconds = Math.floor(
+            (difference / 1000) % 60
+        );
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+
+        document.getElementById("message").innerText =
+            "❤️ " + name + "'s special day is coming!";
+    }
+
+    updateCountdown();
+
+    timer = setInterval(updateCountdown, 1000);
+}
+
+</script>
+
+</body>
+</html>
